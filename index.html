@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nuestra Invitación</title>
+
+<!-- METATAGS DE CONFIGURACIÓN PARA MINIATURA DE WHATSAPP -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isabel & Martin - Nuestra Boda">
+<meta property="og:description" content="¡Estás invitado a nuestra boda! Haz clic aquí para ver todos los detalles.">
+
+<!-- RUTA COMPLETA DE TU IMAGEN EN GITHUB PAGES -->
+<meta property="og:image" content="https://invitaendigitalweb-svg.github.io/bodaisabelymartin/miniatura.jpg">
+<meta property="og:image:secure_url" content="https://invitaendigitalweb-svg.github.io/bodaisabelymartin/miniatura.jpg">
+
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #F9F8F5;
+            font-family: 'Cinzel', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* MARCO DE CELULAR ADAPTABLE */
+        .mobile-screen {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            background-color: #F9F8F5;
+            box-shadow: 0 0 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        /* SCROLL INTERIOR SIN BARRA VISIBLE */
+        .invitation-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            background-color: #F9F8F5;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+            opacity: 0;
+            transition: opacity 1.2s ease 0.3s;
+        }
+
+        .invitation-wrapper.open-portada {
+            opacity: 1;
+        }
+
+        .invitation-wrapper::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
+        }
+
+        /* ESTILOS DE IMÁGENES SIN MÁRGENES NI LÍNEAS DE SEPARACIÓN */
+        .image-section {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: block;
+            position: relative;
+            line-height: 0;
+            font-size: 0;
+            border: none;
+            outline: none;
+        }
+
+        .image-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+            padding: 0;
+            border: none;
+            outline: none;
+            vertical-align: bottom;
+        }
+
+        /* PORTADA COMPLETA SIN MARGENES NI CORTE CON LA FECHA */
+        .portada-section {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            line-height: 0;
+            font-size: 0;
+        }
+
+        .portada-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.9;
+            transform: translateY(0);
+            transition: transform 1.8s ease-out, opacity 1.8s ease-out;
+            vertical-align: bottom;
+        }
+
+        .open-portada .portada-section img {
+            opacity: 1;
+            animation: floatPortada 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatPortada {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-6px) scale(1.005); }
+        }
+
+        /* ESTILOS DEL CONTADOR (#601615) */
+        .contador-section {
+            width: 100%;
+            padding: 30px 15px 40px 15px;
+            text-align: center;
+            background-color: #F9F8F5;
+            font-family: 'Montserrat', sans-serif;
+            line-height: normal;
+        }
+
+        .tiempo {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .unidad {
+            min-width: 70px;
+        }
+
+        .numero {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 50px;
+            line-height: 1;
+            color: #601615;
+            font-weight: 600;
+        }
+
+        .texto {
+            margin-top: 7px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #601615;
+        }
+
+        .separador {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            color: #601615;
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        /* SECCIÓN DE CEREMONIA CON BOTONES ALINEADOS DEBAJO DE LAS DIRECCIONES */
+        .ceremony-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .btn-overlay {
+            position: absolute;
+            left: 28%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: #601615;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 2px 6px rgba(96, 22, 21, 0.25);
+            transition: all 0.3s ease;
+            z-index: 5;
+            white-space: nowrap;
+            line-height: normal;
+        }
+
+        .btn-overlay:active {
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        .btn-overlay svg {
+            width: 10px;
+            height: 10px;
+            fill: #ffffff;
+        }
+
+        .btn-ceremonia {
+            top: 42%;
+        }
+
+        .btn-recepcion {
+            top: 76%;
+        }
+
+        /* BOTÓN INDEPENDIENTE PARA VESTIMENTA */
+        .btn-vestimenta-container {
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            background-color: #F9F8F5;
+            line-height: normal;
+        }
+
+        .btn-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #601615;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 12px 24px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(96, 22, 21, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-inline:active {
+            transform: scale(0.95);
+        }
+
+        /* CONTENEDOR DESPLEGABLE DE INSPIRACIÓN */
+        .inspiracion-desplegable {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #F9F8F5;
+            width: 100%;
+        }
+
+        .inspiracion-desplegable.abierto {
+            max-height: 1000px;
+        }
+
+        .inspiracion-desplegable img {
+            width: 100%;
+            height: auto;
+            display: block;
+            padding: 10px 0 20px 0;
+        }
+
+        .gift-container {
+            position: relative;
+            width: 100%;
+        }
+
+        /* ESTILOS DEL CARRUSEL DE FOTOS */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background-color: #F9F8F5;
+            line-height: normal;
+        }
+
+        .slider-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .slider-container img.active {
+            opacity: 1;
+        }
+
+        /* ANIMACIÓN DE ENTRADA GENERAL */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(40px) scale(0.97);
+            transition: opacity 1.4s ease-out, transform 1.4s ease-out;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .gallery-reveal {
+            opacity: 0;
+            transform: translateY(60px) scale(0.88);
+            transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ESTILOS FORMULARIO RSVP EN TONOS GUINDA (#601615) */
+        .rsvp-container-wrapper {
+            width: 100%;
+            background-color: #F9F8F5;
+            padding: 10px 20px 60px 20px;
+            display: flex;
+            justify-content: center;
+            line-height: normal;
+        }
+
+        .tarjeta-asistencia {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid #EAE5D9;
+            border-radius: 25px;
+            padding: 35px 28px;
+            box-shadow: 0 15px 45px rgba(96, 22, 21, 0.12);
+            font-family: 'Montserrat', sans-serif;
+            color: #554C3A;
+        }
+
+        .grupo {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .etiqueta {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: #601615;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tarjeta-asistencia input[type="text"] {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 12px;
+            border: 1px solid #EAE5D9;
+            background: #FDFBF7;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            color: #554C3A;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .tarjeta-asistencia input[type="text"]:focus {
+            border-color: #601615;
+            box-shadow: 0 0 8px rgba(96, 22, 21, 0.2);
+            background: #FFFFFF;
+        }
+
+        .opciones {
+            display: flex;
+            gap: 12px;
+        }
+
+        .opcion {
+            flex: 1;
+        }
+
+        .opcion input {
+            display: none;
+        }
+
+        .opcion label {
+            display: block;
+            text-align: center;
+            padding: 13px 8px;
+            border: 1px solid #EAE5D9;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            background: #FDFBF7;
+            color: #726650;
+            transition: .2s;
+        }
+
+        .opcion input:checked + label {
+            background: #601615;
+            border-color: #601615;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* BOTÓN DE ENVIAR GUINDA (#601615) */
+        .boton-confirmar {
+            width: 100%;
+            border: 0;
+            border-radius: 30px;
+            padding: 16px;
+            background: #601615;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(96, 22, 21, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .boton-confirmar:hover {
+            background: #4a1110;
+        }
+
+        .boton-confirmar:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .mensaje {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #FDFBF7;
+            border: 1px solid #EAE5D9;
+            line-height: 1.5;
+            font-size: 13.5px;
+            color: #554C3A;
+        }
+
+        .mensaje.visible {
+            display: block;
+        }
+
+        /* SOBRE ELEGANTE CON SELLO INTERACTIVO */
+        .envelope-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #4A0E0E;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s ease;
+        }
+
+        .envelope-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ÁREA INTERACTIVA COMPLETA (SELLO + TEXTO ABAJO) */
+        .envelope-interactive-area {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 8;
+            background: none;
+            border: none;
+            outline: none;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        /* SELLO DE LACRE CON PULSO */
+        .wax-seal-button {
+            width: 120px;
+            height: 140px;
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+            background: transparent;
+            border: none;
+            animation: pulseSeal 2.5s infinite ease-in-out;
+        }
+
+        @keyframes pulseSeal {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        /* ETIQUETA CRISTALINA CRISTAL/TRANSPARENTE */
+        .view-text-container {
+            margin-top: 25px;
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .view-text {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            color: #FFFFFF;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(96, 22, 21, 0.35);
+            padding: 9px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .envelope-interactive-area:active .view-text {
+            transform: scale(0.96);
+            background: rgba(96, 22, 21, 0.5);
+        }
+
+        .open.envelope-container {
+            opacity: 0;
+            transform: scale(1.08);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            .tarjeta-asistencia { padding: 30px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="mobile-screen">
+
+    <audio id="bg-music" src="cancion.mp3" loop></audio>
+
+    <div class="invitation-wrapper" id="invitation">
+
+        <!-- 1. PORTADA -->
+        <div class="image-section portada-section">
+            <img src="portada.jpg" alt="Portada">
+        </div>
+
+        <!-- 2. FECHA -->
+        <div class="image-section reveal-section">
+            <img src="fecha.jpg" alt="Fecha">
+        </div>
+
+        <!-- 3. CONTADOR -->
+        <div class="contador-section reveal-section">
+            <div class="tiempo">
+                <div class="unidad">
+                    <div class="numero" id="dias">00</div>
+                    <div class="texto">Días</div>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="unidad">
+                    <div class="numero" id="horas">00</div>
+                    <div class="texto">Horas</div>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="unidad">
+                    <div class="numero" id="minutos">00</div>
+                    <div class="texto">Minutos</div>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="unidad">
+                    <div class="numero" id="segundos">00</div>
+                    <div class="texto">Segundos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. CEREMONIA Y RECEPCIÓN CON BOTONES DE UBICACIÓN -->
+        <div class="image-section reveal-section ceremony-container">
+            <img src="ceremonia.jpg" alt="Ceremonia y Recepción">
+            
+            <a href="https://www.google.com/maps/place/iglesia+de+las+palmas+jalisco/@20.8232434,-105.0969723,98m/data=!3m1!1e3!4m15!1m8!3m7!1s0x8426b56fc6d79e7b:0x4a3e0a95385e6db8!2s48260+Las+Palmas+de+Arriba,+Jal.!3b1!8m2!3d20.8230753!4d-105.0981226!16s%2Fg%2F1tngql_4!3m5!1s0x842135be11d9c6d5:0xe99981bf230c36eb!8m2!3d20.8232601!4d-105.0969923!16s%2Fg%2F11gb3y22q9?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-overlay btn-ceremonia">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Ver ubicación
+            </a>
+
+            <a href="https://www.google.com/maps/place/Cancha+De+Usos+Multiples/@20.8248681,-105.1018699,98m/data=!3m1!1e3!4m15!1m8!3m7!1s0x8426b56fc6d79e7b:0x4a3e0a95385e6db8!2s48260+Las+Palmas+de+Arriba,+Jal.!3b1!8m2!3d20.8230753!4d-105.0981226!16s%2Fg%2F1tngql_4!3m5!1s0x842135bf6fa85ff7:0x366d93f26c6bd62d!8m2!3d20.8247636!4d-105.1017785!16s%2Fg%2F11d_899gnf?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-overlay btn-recepcion">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Ver ubicación
+            </a>
+        </div>
+
+        <!-- 5. GALERÍA -->
+        <div class="image-section gallery-reveal">
+            <img src="galeria.jpg" alt="Galería de Fotos">
+        </div>
+
+        <!-- 6. CARRUSEL DE FOTOS -->
+        <div class="gallery-reveal">
+            <div class="slider-container" id="slider">
+                <img src="https://i.imgur.com/nucMcSK.jpeg" class="active">
+                <img src="https://i.imgur.com/3rkpss2.jpeg">
+                <img src="https://i.imgur.com/d5cFI4e.jpeg">
+                <img src="https://i.imgur.com/wqBczDl.jpeg">
+                <img src="https://i.imgur.com/rAdYAga.jpeg">
+                <img src="https://i.imgur.com/gmUACJF.jpeg">
+                <img src="https://i.imgur.com/CItXNb4.jpeg">
+            </div>
+        </div>
+
+        <!-- 7. ITINERARIO -->
+        <div class="image-section reveal-section">
+            <img src="itinerario.jpg" alt="Itinerario">
+        </div>
+
+        <!-- 8. VESTIMENTA -->
+        <div class="image-section reveal-section">
+            <img src="vestimenta.jpg" alt="Vestimenta">
+        </div>
+
+        <!-- BOTÓN CON DESPLEGABLE INTERNO PARA VESTIMENTA -->
+        <div class="btn-vestimenta-container reveal-section">
+            <button class="btn-inline" id="btnInspiracion" onclick="toggleInspiracion()">
+                Ver inspiración de vestimenta
+            </button>
+        </div>
+
+        <!-- IMAGEN DESPLEGABLE ABAJO DEL BOTÓN -->
+        <div class="inspiracion-desplegable" id="desplegableInspiracion">
+            <img src="https://i.imgur.com/FBOEOvX.jpeg" alt="Inspiración de Vestimenta">
+        </div>
+
+        <!-- 9. REGALO -->
+        <div class="image-section reveal-section gift-container">
+            <img src="regalo.jpg" alt="Regalo">
+        </div>
+
+        <!-- 10. ASISTENCIA -->
+        <div class="image-section reveal-section">
+            <img src="asistencia.jpg" alt="Asistencia">
+        </div>
+
+        <!-- 11. FORMULARIO RSVP ADAPTADO -->
+        <div class="rsvp-container-wrapper reveal-section">
+            <div class="tarjeta-asistencia">
+                <div class="grupo">
+                    <label class="etiqueta">Nombre completo</label>
+                    <input id="nombre" type="text" placeholder="Escribe tu nombre completo (Nombre y dos apellidos)" autocomplete="off">
+                </div>
+
+                <div class="grupo">
+                    <label class="etiqueta">¿Asistirás al evento?</label>
+                    <div class="opciones">
+                        <div class="opcion">
+                            <input type="radio" name="asistencia" id="si" value="Sí">
+                            <label for="si">Sí asistiré</label>
+                        </div>
+                        <div class="opcion">
+                            <input type="radio" name="asistencia" id="no" value="No">
+                            <label for="no">No podré ir</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="boton-confirmar" id="boton" onclick="enviar()">Enviar respuesta</button>
+
+                <div id="mensaje" class="mensaje"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOBRE CON LA IMAGEN DE SOBRE.JPG Y ÁREA INTERACTIVA COMPLETA -->
+    <div class="envelope-container" id="envelope">
+        <div class="envelope-image-wrapper">
+            <img src="sobre.jpg" alt="Sobre de Invitación">
+            
+            <!-- CONTENEDOR INTERACTIVO (SELLO + TEXTO ABAJO) -->
+            <button class="envelope-interactive-area" onclick="openEnvelope()" aria-label="Abrir invitación">
+                <div class="wax-seal-button"></div>
+                <div class="view-text-container">
+                    <div class="view-text">
+                        Da click en el sello para ver invitación
+                    </div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let isOpen = false;
+    const music = document.getElementById("bg-music");
+    const wrapper = document.getElementById("invitation");
+
+    function openEnvelope() {
+        if (!isOpen) {
+            isOpen = true;
+            document.getElementById("envelope").classList.add("open");
+            wrapper.classList.add("open-portada");
+            
+            var playPromise = music.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function(error) {
+                    console.log("Audio no reproducido automáticamente:", error);
+                });
+            }
+
+            checkScroll();
+        }
+    }
+
+    function checkScroll() {
+        const reveals = document.querySelectorAll('.reveal-section, .gallery-reveal');
+        const triggerBottom = wrapper.clientHeight * 0.9;
+
+        reveals.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+            if (sectionTop < triggerBottom) {
+                section.classList.add('visible');
+            }
+        });
+    }
+
+    wrapper.addEventListener('scroll', checkScroll);
+
+    /* MOSTRAR / OCULTAR DESPLEGABLE DE INSPIRACIÓN */
+    function toggleInspiracion() {
+        const desplegable = document.getElementById("desplegableInspiracion");
+        const btn = document.getElementById("btnInspiracion");
+
+        desplegable.classList.toggle("abierto");
+
+        if (desplegable.classList.contains("abierto")) {
+            btn.textContent = "Ocultar inspiración";
+        } else {
+            btn.textContent = "Ver inspiración de vestimenta";
+        }
+    }
+
+    /* CARRUSEL DE TRANSICIÓN SUAVE CON TAMAÑO FIJO */
+    const images = document.querySelectorAll('.slider-container img');
+    let current = 0;
+
+    setInterval(() => {
+        images[current].classList.remove('active');
+        current = (current + 1) % images.length;
+        images[current].classList.add('active');
+    }, 3000);
+
+    /* CONTADOR RECONFIGURADO A 5 DE DICIEMBRE DE 2026 A LAS 5:30 PM */
+    const fechaEvento = new Date("December 5, 2026 17:30:00").getTime();
+
+    function actualizarContador() {
+        const ahora = new Date().getTime();
+        const diferencia = fechaEvento - ahora;
+
+        if (diferencia <= 0) {
+            document.getElementById("dias").innerHTML = "00";
+            document.getElementById("horas").innerHTML = "00";
+            document.getElementById("minutos").innerHTML = "00";
+            document.getElementById("segundos").innerHTML = "00";
+            return;
+        }
+
+        const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+        document.getElementById("dias").innerHTML = String(dias).padStart(2, "0");
+        document.getElementById("horas").innerHTML = String(horas).padStart(2, "0");
+        document.getElementById("minutos").innerHTML = String(minutos).padStart(2, "0");
+        document.getElementById("segundos").innerHTML = String(segundos).padStart(2, "0");
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    /* FORMULARIO RSVP Y CONEXIÓN CON APPS SCRIPT */
+    const API_URL = "https://script.google.com/macros/s/AKfycbwe75dXruLtBtyEi4PWXcpVm5FSvU4Yxbe17--kayV4cFdfAXIwj089F8BSpQl3vpzo/exec";
+
+    function llamarAPI(parametros) {
+        return new Promise((resolve, reject) => {
+            const callback = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 9999);
+            const script = document.createElement('script');
+            const query = new URLSearchParams({ ...parametros, callback });
+            const tiempo = setTimeout(() => { limpiar(); reject("Tiempo agotado"); }, 12000);
+
+            window[callback] = function(data) {
+                clearTimeout(tiempo);
+                limpiar();
+                resolve(data);
+            };
+
+            function limpiar() {
+                delete window[callback];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            script.onerror = function() {
+                clearTimeout(tiempo);
+                limpiar();
+                reject("Error al conectar con el servidor");
+            };
+
+            script.src = API_URL + '?' + query.toString();
+            document.body.appendChild(script);
+        });
+    }
+
+    async function enviar() {
+        const nombreInput = document.getElementById('nombre').value.trim();
+        const asistencia = document.querySelector('input[name="asistencia"]:checked')?.value;
+        const mensaje = document.getElementById('mensaje');
+        const boton = document.getElementById('boton');
+
+        if (!nombreInput || !asistencia) {
+            mostrarMensaje('Por favor escribe tu nombre y selecciona si asistirás.');
+            return;
+        }
+
+        const palabras = nombreInput.split(/\s+/).filter(word => word.length > 0);
+        if (palabras.length < 3) {
+            mostrarMensaje('Por favor ingresa tu nombre completo (Nombre y dos apellidos).');
+            return;
+        }
+
+        boton.disabled = true;
+        boton.textContent = 'Guardando...';
+
+        try {
+            await llamarAPI({
+                action: 'confirmar',
+                nombre: nombreInput,
+                asistencia: asistencia
+            });
+
+            mostrarMensaje('¡Muchas gracias! Tu respuesta ha sido guardada exitosamente.');
+            document.getElementById('nombre').value = '';
+            document.querySelectorAll('input[name="asistencia"]').forEach(r => r.checked = false);
+
+        } catch (error) {
+            console.error(error);
+            mostrarMensaje('Ocurrió un error al guardar tu respuesta. Por favor intenta de nuevo.');
+        } finally {
+            boton.disabled = false;
+            boton.textContent = 'Enviar respuesta';
+        }
+    }
+
+    function mostrarMensaje(texto) {
+        const mensaje = document.getElementById('mensaje');
+        mensaje.className = 'mensaje visible';
+        mensaje.textContent = texto;
+    }
+</script>
+
+</body>
+</html>
